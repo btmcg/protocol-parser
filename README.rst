@@ -36,6 +36,18 @@ parser on a raw ITCH file held in memory (see `benchmark/README.rst
 was 20-54%, far too wide to quote a number. Run it on a quiet machine
 to get your own.
 
+Credits
+=======
+
+The pool allocator in ``src/allocator`` is derived from
+`foonathan/memory <https://github.com/foonathan/memory>`_, Copyright (C)
+2015-2023 Jonathan Müller and foonathan/memory contributors, used under
+the zlib licence (``src/allocator/LICENSE.foonathan-memory``). The files
+there were adapted (reduced, made ``noexcept``/``constexpr``, moved out
+of the ``foonathan::memory`` namespace) and are marked as altered
+versions of that work. The rest of the repository is under the licence in
+``LICENSE``.
+
 
 Cloning repo and submodules
 ===========================
