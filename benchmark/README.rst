@@ -44,12 +44,23 @@ governor and load when comparing numbers.
 Results
 =======
 
-None are published. One day file (2019-12-30, 268,744,780 messages, 8.25
-GB) on an AMD Ryzen 9 9950X shared with other jobs (load average 8-15),
-gcc 16.2.1, pinned to one core, 7 timed runs after a warm-up pass, varied
-(max-min)/min by about 54% for ``basic_book`` (28.4-43.7 s), 20% for
-``mp_book`` (14.0-16.8 s) and 23% for ``hashed_book`` (17.7-21.7 s). The
-ranges of the three books do not overlap, but the spread is too wide to
-publish a figure. The cause was not isolated (other jobs on the machine,
-and the 10 GB order table's memory traffic, are candidates); try a quiet
-machine.
+The table is in the top-level `README <../README.rst>`_. Provenance:
+
+- File: ``12302019.NASDAQ_ITCH50`` (Nasdaq, 2019-12-30), gunzipped from the
+  file at the link above: 268,744,780 messages, 8,251,407,909 bytes.
+- Machine: AMD Ryzen 9 9950X (one core, ``taskset -c 3``), 60 GB RAM,
+  Linux 7.3.8, gcc 16.2.1; flags ``-O3 -DNDEBUG -flto=auto
+  -ffat-lto-objects -march=native -std=c++20`` (from ``nrmake``).
+- Order table: ``-DITCH_MAX_NUM_ORDERS=310000000`` (about 10 GB).
+- Spread, (max - min) / median over 7 runs: ``basic_book`` 4.6%,
+  ``mp_book`` 5.1%, ``hashed_book`` 5.2%.
+- The first ``hashed_book`` pass had a 19% spread (16.5-19.8 s, one slow
+  run) while ``mp_book`` ran; it was repeated once on its own and that
+  second pass is the one reported. The first pass's median was 17.2 s.
+- Load: the host was shared with other jobs. The 5-minute load average was
+  under 2 for 15 minutes before the first run; the 1-minute load average
+  peaked at 2.9 during the runs.
+- The same benchmark in the daytime, with other jobs running (load average
+  8-15), varied 20-54%: 28.4-43.7 s (``basic_book``), 14.0-16.8 s
+  (``mp_book``), 17.7-21.7 s (``hashed_book``). Do not compare numbers
+  taken on a busy machine.

@@ -30,11 +30,37 @@ member of ``itch::instrument`` in ``src/itch/instrument.hpp``
 ``hashed_book`` build into the parser; ``map_book`` is unit-tested but
 does not yet provide the depth statistics the parser reads.
 
-No benchmark results are published here. ``benchmark/parse`` times the
-parser on a raw ITCH file held in memory (see `benchmark/README.rst
-<benchmark/README.rst>`_), but on a shared machine the run-to-run spread
-was 20-54%, far too wide to quote a number. Run it on a quiet machine
-to get your own.
+Benchmarks
+==========
+
+Parsing plus book updates over one full day of ITCH 5.0 (Nasdaq,
+2019-12-30: 268,744,780 messages, 8.25 GB), with the file already in
+memory, one core, 7 timed runs per book after a warm-up pass:
+
+===============  =======  ==========  =======  ==========  ==========
+book             min (s)  median (s)  max (s)  messages/s  ns/message
+===============  =======  ==========  =======  ==========  ==========
+``basic_book``   20.44    20.95       21.40    12.8 M      77.9
+``mp_book``      12.73    12.89       13.38    20.8 M      48.0
+``hashed_book``  17.05    17.48       17.96    15.4 M      65.0
+===============  =======  ==========  =======  ==========  ==========
+
+Messages/s and ns/message are from the median. Machine: AMD Ryzen 9
+9950X, Linux 7.3.8, gcc 16.2.1 (``-O3 -DNDEBUG -flto -march=native
+-std=c++20``), pinned with ``taskset -c 3``; the order table was sized to
+310,000,000 entries (the file's largest order reference is 308,631,072).
+The host was shared but nearly idle: the 1-minute load average peaked at
+2.9 during the runs. Command (details and caveats in `benchmark/README.rst
+<benchmark/README.rst>`_):
+
+.. code-block::
+
+   CORE=3 RUNS=7 benchmark/parse/run.sh 12302019.NASDAQ_ITCH50
+
+These are one machine, one day's file and one session; the (max - min) /
+median spread was under about 5% for every book. On a busy host the same
+runs varied by 20-54%. They compare the books with each other here, not
+with anything else.
 
 Credits
 =======
