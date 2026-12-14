@@ -1,3 +1,8 @@
+// Derived from foonathan/memory (https://github.com/foonathan/memory),
+// Copyright (C) 2015-2023 Jonathan Müller and foonathan/memory contributors,
+// used under the zlib licence (see LICENSE.foonathan-memory in this directory).
+// This file is an altered version of that work and is not the original software.
+
 #pragma once
 
 #include "util/assert.hpp"
