@@ -34,6 +34,18 @@ No benchmark results are published here: timings of the parser on a
 full day's file depend heavily on the storage and cache state of the
 machine.
 
+Credits
+=======
+
+The pool allocator in ``src/allocator`` is derived from
+`foonathan/memory <https://github.com/foonathan/memory>`_, Copyright (C)
+2015-2023 Jonathan Müller and foonathan/memory contributors, used under
+the zlib licence (``src/allocator/LICENSE.foonathan-memory``). The files
+there were adapted (reduced, made ``noexcept``/``constexpr``, moved out
+of the ``foonathan::memory`` namespace) and are marked as altered
+versions of that work. The rest of the repository is under the licence in
+``LICENSE``.
+
 
 Cloning repo and submodules
 ===========================
