@@ -2,10 +2,37 @@
 protocol-parser
 ###############
 
-Simple code that reads raw market data (currently only `ITCH
-<ftp://emi.nasdaq.com/ITCH>`_) and builds a real-time book. Various
-stats can be recorded and this project essentially acts as a testbed for
-experimentation in optimization.
+Reads a raw Nasdaq `TotalView-ITCH 5.0 <ftp://emi.nasdaq.com/ITCH>`_
+file, maintains a limit order book per instrument, and records per-
+instrument statistics (open, close, high, low, trades, volume, order
+counts, book depth). It is a testbed for comparing order-book designs
+and pool allocators, written in C++20.
+
+Order books
+===========
+
+Four book implementations live in ``src/itch``, each with its own unit
+tests in ``test/itch``:
+
+``basic_book``
+    ``std::list`` price levels.
+``mp_book``
+    ``std::list`` price levels on a pool allocator (``src/allocator``).
+``hashed_book``
+    Pool-allocated list plus an ``std::unordered_map`` from price to
+    level for look-up.
+``map_book``
+    ``std::map`` price levels on a pool allocator.
+
+The parser uses one book type, chosen at compile time by the ``book``
+member of ``itch::instrument`` in ``src/itch/instrument.hpp``
+(``mp_book`` by default). ``basic_book``, ``mp_book`` and
+``hashed_book`` build into the parser; ``map_book`` is unit-tested but
+does not yet provide the depth statistics the parser reads.
+
+No benchmark results are published here: timings of the parser on a
+full day's file depend heavily on the storage and cache state of the
+machine.
 
 
 Cloning repo and submodules
@@ -13,32 +40,40 @@ Cloning repo and submodules
 
 .. code-block::
 
-   git clone --recursive https://gitlab.com/btmcg/protocol-parser.git
+   git clone --recursive https://github.com/btmcg/protocol-parser.git
 
 or
 
 .. code-block::
 
-   git clone https://gitlab.com/btmcg/protocol-parser.git
+   git clone https://github.com/btmcg/protocol-parser.git
    git submodule update --init --recursive
 
 
 Data source
 ===========
 
-The raw itch data files can be found `here
+The raw ITCH data files can be found `here
 <ftp://emi.nasdaq.com/ITCH>`_.
 
 
 Building and running
 ====================
 
-First, build the cppgen binary for c++ code generation. Then run make as
-specified below.
+Needs a C++20 compiler (built and tested here with gcc 16.2.1), GNU
+make and the submodules above. Third-party libraries (fmt, Catch2) come
+in as submodules; the generated ITCH message header
+``src/protocol/itch/itch.cppgen.hpp`` is committed, so no code
+generation step is needed.
 
 .. code-block::
 
-   go build -o golang/cppgen golang/cppgen.go
+   make -j parser test
+   ./bin/test-runner
+   ./bin/parser path/to/01302020.NASDAQ_ITCH50
+
+``parser -h`` lists the options, including ``-s`` to write
+per-instrument statistics to a CSV file.
 
 
 build options
@@ -46,11 +81,12 @@ build options
 
 ``make -j``
     Using gcc, build all targets with full optimizations, including
-    benchmarks and tests (if available).
+    benchmarks and tests. The benchmarks need Google Benchmark built
+    as described in `README.dev <README.dev.rst>`_; to skip them, build
+    ``parser`` and ``test`` as above.
 
 ``make COMPILER=clang -j``
-    Using clang, build all targets with full optimizations, including
-    benchmarks and tests (if available).
+    Same with clang. Not re-tested recently.
 
 ``make DEBUG=1 -j``
     Using gcc, build all targets with no optimizations and debug
