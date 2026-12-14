@@ -10,11 +10,19 @@
 #include <tuple>
 
 
+/// The order book type used by the parser. Defaults to mp_book; override at
+/// compile time (e.g. -DITCH_BOOK_TYPE=basic_book) to build the parser, or the
+/// benchmark in benchmark/parse, with another book. Changing it needs a clean rebuild.
+#ifndef ITCH_BOOK_TYPE
+#    define ITCH_BOOK_TYPE mp_book
+#endif
+
+
 namespace itch {
 
     struct instrument
     {
-        mp_book book;
+        ITCH_BOOK_TYPE book;
         // pahole: --- cacheline 2 boundary (128 bytes) was 48 bytes ago ---
         std::uint32_t num_orders = 0;
         char name[NameLen] = {0};

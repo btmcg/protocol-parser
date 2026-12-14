@@ -30,9 +30,11 @@ member of ``itch::instrument`` in ``src/itch/instrument.hpp``
 ``hashed_book`` build into the parser; ``map_book`` is unit-tested but
 does not yet provide the depth statistics the parser reads.
 
-No benchmark results are published here: timings of the parser on a
-full day's file depend heavily on the storage and cache state of the
-machine.
+No benchmark results are published here. ``benchmark/parse`` times the
+parser on a raw ITCH file held in memory (see `benchmark/README.rst
+<benchmark/README.rst>`_), but on a shared machine the run-to-run spread
+was 20-54%, far too wide to quote a number. Run it on a quiet machine
+to get your own.
 
 
 Cloning repo and submodules

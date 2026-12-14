@@ -13,6 +13,14 @@
 #include <vector>
 
 
+/// Size of the order table, indexed by order reference number. The default
+/// covers a full trading day; benchmark/parse overrides it so the table fits in memory
+/// next to the in-memory data file.
+#ifndef ITCH_MAX_NUM_ORDERS
+#    define ITCH_MAX_NUM_ORDERS 800'000'000
+#endif
+
+
 namespace itch {
 
     template <bool LoggingEnabled>
@@ -25,7 +33,7 @@ namespace itch {
             MaxNumInstruments = 9000,
 
             /// the number of distinct orders per run cannot exceed this number
-            MaxNumOrders = 800'000'000
+            MaxNumOrders = ITCH_MAX_NUM_ORDERS
         };
 
     private:
