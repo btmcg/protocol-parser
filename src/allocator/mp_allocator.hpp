@@ -34,7 +34,6 @@ public:
     void construct(U* p, Args&&... args);
     template <typename U>
     void destroy(U* p) noexcept;
-    size_type max_size() const noexcept;
     allocator_type& get_allocator() noexcept;
     allocator_type const& get_allocator() const noexcept;
 
@@ -96,13 +95,6 @@ void
 mp_allocator<T>::destroy(U* p) noexcept
 {
     p->~U();
-}
-
-template <typename T>
-typename mp_allocator<T>::size_type
-mp_allocator<T>::max_size() const noexcept
-{
-    return this->max_array_size() / sizeof(value_type);
 }
 
 template <typename T>

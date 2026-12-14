@@ -125,7 +125,7 @@ class free_list
 public:
     constexpr free_list(std::size_t node_size) noexcept;
     /// calls constructor plus insert
-    constexpr free_list(std::size_t node_size, void* mem, std::size_t size) noexcept;
+    free_list(std::size_t node_size, void* mem, std::size_t size) noexcept;
     constexpr free_list(free_list const&) noexcept = delete;
     constexpr free_list& operator=(free_list const&) noexcept = delete;
     constexpr free_list(free_list&&) noexcept;
@@ -167,7 +167,7 @@ constexpr free_list::free_list(std::size_t node_size) noexcept
     // empty
 }
 
-constexpr free_list::free_list(std::size_t node_size, void* mem, std::size_t size) noexcept
+inline free_list::free_list(std::size_t node_size, void* mem, std::size_t size) noexcept
         : free_list(node_size)
 {
     DEBUG_ASSERT(detail::is_aligned(mem, 8));

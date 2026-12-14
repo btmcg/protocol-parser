@@ -14,6 +14,19 @@ From within the repository, run
 
 
 
+Regenerating the ITCH message header
+====================================
+
+``src/protocol/itch/itch.cppgen.hpp`` is generated from
+``itch.cppgen.json`` and committed. To regenerate it after editing the
+JSON (needs Go and clang-format):
+
+.. code-block::
+
+    go build -o golang/cppgen golang/cppgen.go
+    golang/cppgen --templatedir=golang/template src/protocol/itch/itch.cppgen.json | clang-format > src/protocol/itch/itch.cppgen.hpp
+
+
 Installing and maintaining third-party libraries
 ================================================
 
